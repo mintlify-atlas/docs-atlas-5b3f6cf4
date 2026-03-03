@@ -1,0 +1,132 @@
+---
+title: "Player"
+description: "Player information including name, sponsor, score, character, and metadata"
+---
+
+The `Player` type represents a competitor in the tournament, including their personal information, current score, character selection, and tournament seeding.
+
+## Type Definition
+
+```typescript
+type Player = {
+    score: number,
+    sponsor: string,
+    name: string,
+    losers: boolean,
+    pronouns: string,
+    twitter: string,
+    country: string,
+    state: string,
+    character?: Character,
+    characterColor?: CharacterColor,
+    seed: number,
+}
+```
+
+## Fields
+
+<ResponseField name="score" type="number" required>
+  Current score (games won in the set)
+</ResponseField>
+
+<ResponseField name="sponsor" type="string" required>
+  Player's sponsor or team tag (empty string if none)
+</ResponseField>
+
+<ResponseField name="name" type="string" required>
+  Player's gamer tag or name
+</ResponseField>
+
+<ResponseField name="losers" type="boolean" required>
+  Whether the player is currently in the losers bracket
+</ResponseField>
+
+<ResponseField name="pronouns" type="string" required>
+  Player's pronouns (e.g., "he/him", "she/her", "they/them")
+</ResponseField>
+
+<ResponseField name="twitter" type="string" required>
+  Player's Twitter/X handle (without @ symbol)
+</ResponseField>
+
+<ResponseField name="country" type="string" required>
+  Player's country code (e.g., "US", "CA", "JP")
+</ResponseField>
+
+<ResponseField name="state" type="string" required>
+  Player's state or region (e.g., "CA", "NY", "Tokyo")
+</ResponseField>
+
+<ResponseField name="character" type="Character">
+  Selected Melee character (see Character enum below)
+</ResponseField>
+
+<ResponseField name="characterColor" type="CharacterColor">
+  Selected character color/costume (see CharacterColor enum below)
+</ResponseField>
+
+<ResponseField name="seed" type="number" required>
+  Player's tournament seeding number
+</ResponseField>
+
+## Related Enums
+
+### Character
+
+Melee character roster:
+
+```typescript
+enum Character {
+    CAPTAIN_FALCON = 0,
+    DONKEY_KONG = 1,
+    FOX = 2,
+    MR_GAME_AND_WATCH = 3,
+    KIRBY = 4,
+    BOWSER = 5,
+    LINK = 6,
+    LUIGI = 7,
+    MARIO = 8,
+    MARTH = 9,
+    MEWTWO = 10,
+    NESS = 11,
+    PEACH = 12,
+    PIKACHU = 13,
+    ICE_CLIMBERS = 14,
+    JIGGLYPUFF = 15,
+    SAMUS = 16,
+    YOSHI = 17,
+    ZELDA = 18,
+    SHEIK = 19,
+    FALCO = 20,
+    YOUNG_LINK = 21,
+    DR_MARIO = 22,
+    ROY = 23,
+    PICHU = 24,
+    GANONDORF = 25,
+}
+```
+
+### CharacterColor
+
+Character costume colors:
+
+```typescript
+enum CharacterColor {
+    DEFAULT,
+    BLACK,
+    RED,
+    WHITE,
+    GREEN,
+    BLUE,
+    ORANGE,
+    YELLOW,
+    PINK,
+    PURPLE,
+    CYAN,
+    PEACH_DAISY,
+}
+```
+
+<Note>
+  Not all characters have all color options. The available colors for each character are defined in the `CHARACTER_COLORS` mapping in the source code.
+</Note>

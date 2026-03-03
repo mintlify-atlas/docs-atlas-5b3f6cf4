@@ -1,80 +1,207 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get boofstream running in under 5 minutes and start streaming your first Melee set
 ---
 
-## Get started in three steps
+## Prerequisites
 
-Get your documentation site running locally and make your first customization.
+Before you begin, make sure you have:
 
-### Step 1: Set up your local environment
+- A Wii with Slippi/Nintendont configured for console relay
+- A computer running Windows (x64 recommended, other platforms untested)
+- OBS Studio installed (optional, for scene switching)
+- An active internet connection (for downloading and bracket integration)
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+<Tip>
+  Watch the [boofstream in 4m20s video](https://www.youtube.com/watch?v=CEvCFOHxqaw) for a visual walkthrough of these steps.
+</Tip>
+
+## Get started in 3 steps
+
+<Steps>
+  <Step title="Download boofstream">
+    <Accordion title="Download the latest release" icon="download">
+      1. Go to the [releases page](https://github.com/viboof/boofstream/releases)
+      2. Click the latest release at the top
+      3. Download the zip file for your OS/architecture
+         - For most Windows users: `boofstream-windows-x64.zip`
+         - For other platforms: Choose the appropriate build (note: only Windows x64 is officially tested)
+    </Accordion>
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    <Accordion title="Extract the folder" icon="folder-open">
+      1. Right-click the downloaded zip file
+      2. Select **Extract All** or use your preferred extraction tool
+      3. Choose a permanent location (e.g., `C:\boofstream` or `Documents\boofstream`)
+      4. Make sure all files stay together in the extracted folder
+      
+      <Warning>
+        Do not move `boofstream.exe` out of its folder or delete any accompanying files. boofstream needs all files in the directory to function properly.
+      </Warning>
+    </Accordion>
+  </Step>
+  
+  <Step title="Run boofstream">
+    <Accordion title="Launch the application" icon="rocket">
+      1. Navigate to the extracted folder
+      2. Double-click `boofstream.exe` to launch
+      3. Wait for the terminal window to show "live! open your browser to http://localhost:1337"
+      4. Open your browser and go to `http://localhost:1337`
+      
+      <Note>
+        Keep the terminal window open while using boofstream. Closing it will shut down the application.
+      </Note>
+    </Accordion>
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    <Accordion title="Troubleshoot startup issues" icon="triangle-exclamation">
+      If boofstream doesn't start:
+      
+      - **Port already in use**: Close any applications using port 1337 or 1338
+      - **Windows Defender blocks it**: Click **More info** → **Run anyway**
+      - **Missing dependencies**: Make sure all files from the zip are present
+      
+      Check the [common issues](/troubleshooting/common-issues) page for more help.
+    </Accordion>
+  </Step>
+  
+  <Step title="Connect and configure">
+    <Accordion title="Connect to Slippi" icon="gamepad">
+      1. In the boofstream UI at `localhost:1337`, go to the **Slippi** section
+      2. Make sure your Wii is powered on and configured for console relay
+      3. Set the port to `53742` (default) or your custom relay port
+      4. Click **Connect**
+      5. Look for the "Connected" status indicator
+      
+      <Tip>
+        When connected, boofstream will display real-time game data as matches are played.
+      </Tip>
+      
+      See the [Slippi connection guide](/guides/slippi-connection) for detailed setup instructions.
+    </Accordion>
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    <Accordion title="Set up basic match info" icon="pen">
+      1. Navigate to the **Match Info** section
+      2. Enter player names for Player 1 and Player 2
+      3. Set the tournament name and round (e.g., "Winners Finals")
+      4. Configure Best of X (default is Bo5)
+      5. Add sponsor tags, pronouns, or Twitter handles as needed
+      
+      <Note>
+        All changes are saved automatically. You can also import this data from Start.gg or Parry.gg.
+      </Note>
+    </Accordion>
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## Test your setup
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+Once everything is configured, test that it's working:
 
-### Step 3: Go live
+<Steps>
+  <Step title="Start a game on the Wii">
+    Launch a Melee game on your connected Wii. You should see:
+    
+    - Character detection in the boofstream UI
+    - Stage information displayed
+    - Port assignments detected
+  </Step>
+  
+  <Step title="Check output files">
+    Look in the `out/` directory inside your boofstream folder:
+    
+    ```bash
+    out/
+    ├── p1/
+    │   ├── name.txt
+    │   ├── score.txt
+    │   ├── char.png
+    │   └── ...
+    ├── p2/
+    │   └── ...
+    ├── program_state.json
+    ├── round.txt
+    └── phase.txt
+    ```
+    
+    These files update in real-time as games progress.
+  </Step>
+  
+  <Step title="Finish a game">
+    Complete a game on the Wii (don't LRAS). The score should automatically increment for the winner.
+  </Step>
+</Steps>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+<Check>
+  **Success!** You now have boofstream tracking your Melee sets in real-time.
+</Check>
+
+## Add to OBS
+
+To display boofstream data in OBS:
+
+1. Add **Text (GDI+)** sources for player names, scores, etc.
+   - Check **Read from file**
+   - Browse to `out/p1/name.txt`, `out/p1/score.txt`, etc.
+
+2. Add **Image** sources for character portraits
+   - Browse to `out/p1/char.png` and `out/p2/char.png`
+
+3. (Optional) Add a **Browser Source** for JSON-based overlays
+   - Point to `out/program_state.json` if using TournamentStreamHelper-compatible overlays
+
+See the [OBS integration guide](/guides/obs-integration) for automatic scene switching.
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card
+    title="Configure OBS scene switching"
+    icon="video"
+    href="/guides/obs-integration"
+  >
+    Automatically switch between game and crowd cam
+  </Card>
+  
+  <Card
+    title="Connect to Start.gg or Parry.gg"
+    icon="brackets-curly"
+    href="/guides/tournament-integration"
+  >
+    Import bracket data with one click
+  </Card>
+  
+  <Card
+    title="Customize colors and settings"
+    icon="palette"
+    href="/guides/customization"
+  >
+    Personalize player colors and display options
+  </Card>
+  
+  <Card
+    title="Learn about all features"
+    icon="book"
+    href="/features/automatic-score-tracking"
+  >
+    Explore automatic scoring, character detection, and more
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Need help?
+
+<CardGroup cols={2}>
+  <Card
+    title="Common issues"
+    icon="circle-question"
+    href="/troubleshooting/common-issues"
+  >
+    Solutions to frequent problems
+  </Card>
+  
+  <Card
+    title="Report a bug"
+    icon="bug"
+    href="https://github.com/viboof/boofstream/issues"
+  >
+    Check known issues or create a new one
+  </Card>
+</CardGroup>

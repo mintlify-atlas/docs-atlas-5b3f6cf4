@@ -1,0 +1,194 @@
+---
+title: "Scene Switching"
+description: "Automatically switch OBS scenes when games start and end"
+---
+
+Boofstream can automatically switch your OBS scenes based on game state, making it easy to show gameplay when a match is active and switch to a camera or crowd view between games.
+
+## How It Works
+
+The scene switching feature connects to OBS via WebSocket and listens for game start and end events from Slippi:
+
+<CardGroup cols={2}>
+  <Card title="Game Scene" icon="gamepad">
+    Automatically switches when a game begins
+  </Card>
+  <Card title="No-Game Scene" icon="video">
+    Switches back when the game ends
+  </Card>
+</CardGroup>
+
+### Game Start Detection
+
+When a game starts, boofstream switches to your configured game scene:
+
+```typescript
+realtime.game.start$.subscribe(e => {
+    // Capture game data...
+
+    if (state.obsConnected && config.obs.doSwitch) {
+        scene(config.obs.gameScene);
+    }
+});
+```
+
+### Game End Detection
+
+When a game ends, boofstream switches to your no-game scene:
+
+```typescript
+livestream.gameEnd$.subscribe(e => {
+    if (state.obsConnected && config.obs.doSwitch) {
+        scene(config.obs.noGameScene);
+    }
+    
+    // Handle scoring...
+});
+```
+
+<Info>
+  Scene switching respects LRAS game resets - the scene won't flicker when players restart a game quickly.
+</Info>
+
+## OBS WebSocket Connection
+
+Boofstream uses the `obs-websocket-js` library to communicate with OBS:
+
+```typescript
+const obs = new OBSWebSocket();
+
+function scene(sceneName: string) {
+    obs.call("SetCurrentProgramScene", { sceneName });
+}
+```
+
+### Connection Setup
+
+Connect to OBS with your configured settings:
+
+```typescript
+app.post("/obs/connect", (_, res) => {
+    obs.connect(`ws://${config.obs.host}`, config.obs.password)
+        .catch(() => {
+            state.obsConnected = false;
+            writeState();
+            io.emit("update_state", "system");
+        });
+
+    state.obsConnected = true;
+    writeState();
+});
+```
+
+<Note>
+  OBS must have the WebSocket plugin enabled and accessible. By default, boofstream connects to `127.0.0.1:4455`.
+</Note>
+
+## Configuration Options
+
+Scene switching behavior is controlled by your boofstream config:
+
+```typescript
+config: {
+    obs: {
+        doSwitch: false,              // Enable/disable automatic switching
+        host: "127.0.0.1:4455",       // OBS WebSocket address
+        password: "",                 // WebSocket password (if set)
+        noGameScene: "Crowd Cam",     // Scene to show between games
+        gameScene: "Melee",           // Scene to show during games
+    }
+}
+```
+
+<CardGroup cols={2}>
+  <Card title="doSwitch" icon="toggle-on">
+    Master toggle for automatic scene switching
+  </Card>
+  <Card title="host" icon="network-wired">
+    OBS WebSocket server address and port
+  </Card>
+  <Card title="password" icon="lock">
+    Authentication password if WebSocket is secured
+  </Card>
+  <Card title="Scene Names" icon="list">
+    Exact names of scenes to switch between
+  </Card>
+</CardGroup>
+
+<Warning>
+  Scene names in the config must exactly match your OBS scene names, including capitalization and spacing.
+</Warning>
+
+## Connection Status
+
+Boofstream tracks OBS connection status in the application state:
+
+```typescript
+state: {
+    obsConnected: false,  // true when connected to OBS
+    // ...
+}
+```
+
+The UI displays connection status, and scene switching only occurs when `obsConnected` is `true`.
+
+## User Workflow
+
+### Initial Setup
+
+1. **Enable OBS WebSocket**: In OBS, go to Tools → WebSocket Server Settings
+2. **Configure boofstream**: Enter your OBS host, password, and scene names
+3. **Connect**: Click "Connect to OBS" in the boofstream UI
+4. **Test**: Start a game to verify scene switching works
+
+### During Streaming
+
+1. **Enable Switching**: Toggle "Auto Switch Scenes" in settings
+2. **Game Starts**: OBS automatically switches to your game scene
+3. **Game Ends**: OBS switches back to your no-game scene
+4. **Manual Override**: You can still manually switch scenes in OBS
+
+<Info>
+  Scene switching happens instantly when game state changes, typically within 1-2 frames of the game starting or ending.
+</Info>
+
+## Common Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Tournament Streams" icon="trophy">
+    Switch from crowd/player cam to gameplay automatically
+  </Card>
+  <Card title="Netplay Sets" icon="wifi">
+    Show your facecam between games, hide during matches
+  </Card>
+  <Card title="Commentary Focus" icon="microphone">
+    Display commentators between games, full gameplay during
+  </Card>
+  <Card title="Multi-Setup Events" icon="users">
+    Reduce production workload by automating scene changes
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+### Connection Issues
+
+If OBS won't connect:
+
+- Verify WebSocket server is enabled in OBS
+- Check that the host and port match your OBS settings
+- Ensure the password is correct (if you set one)
+- Try restarting both OBS and boofstream
+
+### Scene Not Switching
+
+If scenes don't change:
+
+- Confirm `doSwitch` is enabled in config
+- Verify scene names exactly match OBS scene names
+- Check that `obsConnected` shows as `true` in the UI
+- Look for connection errors in the boofstream console
+
+<Note>
+  You can disable automatic scene switching at any time without disconnecting from OBS by toggling the `doSwitch` setting.
+</Note>

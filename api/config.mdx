@@ -1,0 +1,120 @@
+---
+title: "BoofConfig"
+description: "Configuration for Slippi, OBS, start.gg integration, and overlay customization"
+---
+
+The `BoofConfig` type contains all configuration settings for boofstream, including Slippi connection, OBS WebSocket, start.gg integration, and customization options.
+
+## Type Definition
+
+```typescript
+type BoofConfig = {
+    slippi: SlippiConfig,
+    obs: OBSConfig,
+    startgg: StartGGConfig,
+    customization: CustomizationConfig,
+}
+```
+
+## Fields
+
+<ResponseField name="slippi" type="SlippiConfig" required>
+  Configuration for Slippi Desktop App connection
+</ResponseField>
+
+<ResponseField name="obs" type="OBSConfig" required>
+  Configuration for OBS WebSocket connection and scene switching
+</ResponseField>
+
+<ResponseField name="startgg" type="StartGGConfig" required>
+  Configuration for start.gg API integration
+</ResponseField>
+
+<ResponseField name="customization" type="CustomizationConfig" required>
+  Overlay customization options including colors and display preferences
+</ResponseField>
+
+## Sub-Configuration Types
+
+### SlippiConfig
+
+```typescript
+type SlippiConfig = {
+    port: number,
+}
+```
+
+<ResponseField name="port" type="number" required>
+  Port number for Slippi Desktop App relay connection (default: 51441)
+</ResponseField>
+
+### OBSConfig
+
+```typescript
+type OBSConfig = {
+    doSwitch: boolean,
+    host: string,
+    password: string,
+    noGameScene: string,
+    gameScene: string,
+}
+```
+
+<ResponseField name="doSwitch" type="boolean" required>
+  Whether to automatically switch OBS scenes based on game state
+</ResponseField>
+
+<ResponseField name="host" type="string" required>
+  OBS WebSocket host address (e.g., "localhost:4455")
+</ResponseField>
+
+<ResponseField name="password" type="string" required>
+  OBS WebSocket password
+</ResponseField>
+
+<ResponseField name="noGameScene" type="string" required>
+  Scene name to switch to when no game is active
+</ResponseField>
+
+<ResponseField name="gameScene" type="string" required>
+  Scene name to switch to when a game is in progress
+</ResponseField>
+
+### StartGGConfig
+
+```typescript
+type StartGGConfig = {
+    token: string,
+    tournamentUrl: string,
+}
+```
+
+<ResponseField name="token" type="string" required>
+  start.gg API authentication token
+</ResponseField>
+
+<ResponseField name="tournamentUrl" type="string" required>
+  Full URL to the start.gg tournament (e.g., "https://start.gg/tournament/genesis-9")
+</ResponseField>
+
+### CustomizationConfig
+
+```typescript
+type CustomizationConfig = {
+    appendLToLosers: boolean,
+    player1Color: string,
+    player2Color: string,
+}
+```
+
+<ResponseField name="appendLToLosers" type="boolean" required>
+  Whether to append "L" prefix to match identifiers for players in losers bracket
+</ResponseField>
+
+<ResponseField name="player1Color" type="string" required>
+  CSS color value for player 1 overlay elements
+</ResponseField>
+
+<ResponseField name="player2Color" type="string" required>
+  CSS color value for player 2 overlay elements
+</ResponseField>

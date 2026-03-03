@@ -1,0 +1,50 @@
+---
+title: "Tournament"
+description: "Tournament information including name, match identifier, phase, and format"
+---
+
+The `Tournament` type contains metadata about the current tournament and match being played.
+
+## Type Definition
+
+```typescript
+type Tournament = {
+    name: string,
+    match: string,
+    phase: string,
+    bestOf: number,
+}
+```
+
+## Fields
+
+<ResponseField name="name" type="string" required>
+  Full tournament name (e.g., "Genesis 9", "Super Smash Con 2023")
+</ResponseField>
+
+<ResponseField name="match" type="string" required>
+  Match identifier from the bracket (e.g., "Winners Finals", "Losers Round 2", "Grand Finals")
+</ResponseField>
+
+<ResponseField name="phase" type="string" required>
+  Tournament phase or pool (e.g., "Top 8", "Pool A", "Championship Bracket")
+</ResponseField>
+
+<ResponseField name="bestOf" type="number" required>
+  Best-of format for the match (e.g., 3 for Bo3, 5 for Bo5)
+</ResponseField>
+
+## Example
+
+```json
+{
+  "name": "Genesis 9",
+  "match": "Winners Finals",
+  "phase": "Top 8",
+  "bestOf": 5
+}
+```
+
+## Related Types
+
+- [BoofState](/api/state)

@@ -1,0 +1,78 @@
+---
+title: "BoofState"
+description: "Complete tournament state including players, commentators, and Slippi connection data"
+---
+
+The `BoofState` type represents the complete state of the tournament overlay, including all game information, player data, and real-time Slippi connection status.
+
+## Type Definition
+
+```typescript
+type BoofState = {
+    // --- game state ---
+    tournament: Tournament,
+    player1: Player,
+    player2: Player,
+    commentators: Commentator[],
+    activeSet?: BoofSet,
+    lastPlayer1Score: number,
+    lastPlayer2Score: number,
+    started: boolean,
+    // --- slippi ---
+    slippi?: Slippi,
+    slippiConnected: boolean,
+    obsConnected: boolean,
+}
+```
+
+## Fields
+
+<ResponseField name="tournament" type="Tournament" required>
+  Tournament information including name, match identifier, phase, and best-of format
+</ResponseField>
+
+<ResponseField name="player1" type="Player" required>
+  Player 1 data including name, sponsor, score, character, and metadata
+</ResponseField>
+
+<ResponseField name="player2" type="Player" required>
+  Player 2 data including name, sponsor, score, character, and metadata
+</ResponseField>
+
+<ResponseField name="commentators" type="Commentator[]" required>
+  Array of commentators for the current match
+</ResponseField>
+
+<ResponseField name="activeSet" type="BoofSet">
+  The currently active set from start.gg, if available
+</ResponseField>
+
+<ResponseField name="lastPlayer1Score" type="number" required>
+  The last recorded score for player 1
+</ResponseField>
+
+<ResponseField name="lastPlayer2Score" type="number" required>
+  The last recorded score for player 2
+</ResponseField>
+
+<ResponseField name="started" type="boolean" required>
+  Whether the tournament stream has started
+</ResponseField>
+
+<ResponseField name="slippi" type="Slippi">
+  Real-time Slippi game data including characters, stocks, stage, and game results
+</ResponseField>
+
+<ResponseField name="slippiConnected" type="boolean" required>
+  Whether the Slippi connection is currently active
+</ResponseField>
+
+<ResponseField name="obsConnected" type="boolean" required>
+  Whether the OBS WebSocket connection is currently active
+</ResponseField>
+
+## Related Types
+
+- [Player](/api/player)
+- [Tournament](/api/tournament)
+- [BoofConfig](/api/config)

@@ -1,0 +1,383 @@
+---
+title: Installation
+description: Detailed installation instructions for boofstream on Windows, macOS, and Linux
+---
+
+## System requirements
+
+boofstream requires:
+
+- **Operating System**: Windows 10/11 (x64), macOS, or Linux
+- **RAM**: 2GB minimum, 4GB recommended
+- **Disk Space**: 200MB for application and output files
+- **Network**: Internet connection for downloads and bracket integration
+- **Hardware**: USB port or network connection to Wii running Slippi
+
+<Warning>
+  **Platform support**: boofstream is primarily tested on Windows x64. Other platforms may work but are not officially supported.
+</Warning>
+
+## Download boofstream
+
+### From GitHub releases (recommended)
+
+The easiest way to get boofstream is through pre-built releases:
+
+<Steps>
+  <Step title="Navigate to releases">
+    Go to [github.com/viboof/boofstream/releases](https://github.com/viboof/boofstream/releases)
+  </Step>
+  
+  <Step title="Choose your platform">
+    Download the appropriate zip file for your system:
+    
+    | Platform | File | Status |
+    |----------|------|--------|
+    | Windows x64 | `boofstream-windows-x64.zip` | ✅ Tested |
+    | Windows ARM64 | `boofstream-windows-arm64.zip` | ⚠️ Untested |
+    | macOS (Intel) | `boofstream-darwin-x64.zip` | ⚠️ Untested |
+    | macOS (Apple Silicon) | `boofstream-darwin-arm64.zip` | ⚠️ Untested |
+    | Linux x64 | `boofstream-linux-x64.zip` | ⚠️ Untested |
+    | Linux ARM64 | `boofstream-linux-arm64.zip` | ⚠️ Untested |
+  </Step>
+  
+  <Step title="Verify the download">
+    Ensure the zip file downloaded completely and isn't corrupted
+  </Step>
+</Steps>
+
+## Installation by platform
+
+<Tabs>
+  <Tab title="Windows">
+    ### Windows installation
+    
+    <Steps>
+      <Step title="Extract the archive">
+        1. Right-click the downloaded `boofstream-windows-x64.zip`
+        2. Select **Extract All...**
+        3. Choose a permanent location:
+           - Recommended: `C:\boofstream` or `C:\Program Files\boofstream`
+           - Alternative: `Documents\boofstream`
+        4. Click **Extract**
+        
+        <Warning>
+          Choose a location where the folder won't be accidentally deleted. boofstream creates an `out/` directory for data files.
+        </Warning>
+      </Step>
+      
+      <Step title="Run boofstream.exe">
+        1. Navigate to the extracted folder
+        2. Double-click `boofstream.exe`
+        3. If Windows Defender SmartScreen appears:
+           - Click **More info**
+           - Click **Run anyway**
+        
+        <Note>
+          boofstream is unsigned software, which triggers SmartScreen. The application is open-source and safe.
+        </Note>
+      </Step>
+      
+      <Step title="Verify it's running">
+        A terminal window should appear with the message:
+        ```
+        live! open your browser to http://localhost:1337
+        ```
+        
+        Open your browser and navigate to `http://localhost:1337` to access the UI.
+      </Step>
+    </Steps>
+    
+    ### Windows-specific notes
+    
+    <AccordionGroup>
+      <Accordion title="Firewall permissions" icon="shield">
+        Windows may prompt you to allow boofstream through the firewall. Click **Allow access** for:
+        - Private networks (required for localhost)
+        - Public networks (only if streaming from a public network)
+      </Accordion>
+      
+      <Accordion title="Antivirus software" icon="virus">
+        Some antivirus programs may flag boofstream. Add an exception for the boofstream folder if needed.
+      </Accordion>
+      
+      <Accordion title="Running on startup" icon="power-off">
+        To auto-start boofstream:
+        1. Press `Win + R`
+        2. Type `shell:startup` and press Enter
+        3. Create a shortcut to `boofstream.exe` in the startup folder
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="macOS">
+    ### macOS installation
+    
+    <Warning>
+      macOS builds are untested. You may encounter issues. Please [report them on GitHub](https://github.com/viboof/boofstream/issues) if you do.
+    </Warning>
+    
+    <Steps>
+      <Step title="Download the correct build">
+        - **Apple Silicon (M1/M2/M3)**: `boofstream-darwin-arm64.zip`
+        - **Intel Macs**: `boofstream-darwin-x64.zip`
+      </Step>
+      
+      <Step title="Extract and move">
+        1. Double-click the downloaded zip to extract
+        2. Move the `boofstream` folder to `/Applications` or your preferred location
+      </Step>
+      
+      <Step title="Run boofstream">
+        1. Open Terminal
+        2. Navigate to the boofstream directory:
+           ```bash
+           cd /Applications/boofstream
+           ```
+        3. Run the executable:
+           ```bash
+           ./boofstream
+           ```
+        4. If macOS blocks it:
+           - Go to **System Preferences** → **Security & Privacy**
+           - Click **Open Anyway** next to the boofstream warning
+      </Step>
+      
+      <Step title="Access the UI">
+        Open Safari or your preferred browser and go to `http://localhost:1337`
+      </Step>
+    </Steps>
+    
+    ### macOS-specific notes
+    
+    <AccordionGroup>
+      <Accordion title="Gatekeeper warnings" icon="lock">
+        macOS Gatekeeper may prevent boofstream from running because it's unsigned. To bypass:
+        ```bash
+        xattr -cr /Applications/boofstream
+        ```
+      </Accordion>
+      
+      <Accordion title="Permission issues" icon="key">
+        If you get permission errors, make the executable runnable:
+        ```bash
+        chmod +x /Applications/boofstream/boofstream
+        ```
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Linux">
+    ### Linux installation
+    
+    <Warning>
+      Linux builds are untested. You may encounter issues. Please [report them on GitHub](https://github.com/viboof/boofstream/issues) if you do.
+    </Warning>
+    
+    <Steps>
+      <Step title="Download and extract">
+        ```bash
+        cd ~/Downloads
+        unzip boofstream-linux-x64.zip -d ~/boofstream
+        cd ~/boofstream
+        ```
+      </Step>
+      
+      <Step title="Make executable">
+        ```bash
+        chmod +x boofstream
+        ```
+      </Step>
+      
+      <Step title="Run boofstream">
+        ```bash
+        ./boofstream
+        ```
+        
+        The terminal should display:
+        ```
+        live! open your browser to http://localhost:1337
+        ```
+      </Step>
+      
+      <Step title="Access the UI">
+        Open your browser to `http://localhost:1337`
+      </Step>
+    </Steps>
+    
+    ### Linux-specific notes
+    
+    <AccordionGroup>
+      <Accordion title="Missing dependencies" icon="puzzle-piece">
+        If boofstream fails to start, you may need to install system dependencies. On Ubuntu/Debian:
+        ```bash
+        sudo apt update
+        sudo apt install libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxcomposite1 libxdamage1
+        ```
+      </Accordion>
+      
+      <Accordion title="Port conflicts" icon="network-wired">
+        If ports 1337 or 1338 are in use, find the conflicting process:
+        ```bash
+        sudo lsof -i :1337
+        sudo lsof -i :1338
+        ```
+      </Accordion>
+      
+      <Accordion title="Running as a service" icon="server">
+        To run boofstream as a systemd service, create `/etc/systemd/system/boofstream.service`:
+        ```ini
+        [Unit]
+        Description=boofstream Melee overlay
+        After=network.target
+        
+        [Service]
+        Type=simple
+        User=yourusername
+        WorkingDirectory=/home/yourusername/boofstream
+        ExecStart=/home/yourusername/boofstream/boofstream
+        Restart=on-failure
+        
+        [Install]
+        WantedBy=multi-user.target
+        ```
+        Then enable and start:
+        ```bash
+        sudo systemctl enable boofstream
+        sudo systemctl start boofstream
+        ```
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>
+
+## File structure
+
+After extraction, your boofstream directory should contain:
+
+```
+boofstream/
+├── boofstream.exe (or boofstream on Unix)
+├── assets/
+│   ├── characters/      # Character portraits
+│   ├── country_flag/    # Country flags
+│   └── state_flag/      # US state flags
+├── dist/
+│   └── ui/              # Web interface files
+├── out/                 # Generated output files (created on first run)
+│   ├── p1/
+│   ├── p2/
+│   ├── config.json
+│   ├── state.json
+│   └── program_state.json
+└── [other runtime files]
+```
+
+<Warning>
+  **Critical**: Never move `boofstream.exe` out of this directory or delete any files. The application requires all accompanying files to function.
+</Warning>
+
+## Ports used
+
+boofstream uses the following ports:
+
+| Port | Purpose | Configurable |
+|------|---------|-------------|
+| 1337 | HTTP server for web UI | No |
+| 1338 | WebSocket server for real-time updates | No |
+| 53742 | Slippi console relay (default) | Yes |
+| 4455 | OBS WebSocket (default) | Yes |
+
+<Note>
+  Ensure these ports are not blocked by your firewall and aren't in use by other applications.
+</Note>
+
+## Updating boofstream
+
+To update to a new version:
+
+<Steps>
+  <Step title="Backup your config">
+    Copy `out/config.json` and `out/state.json` to a safe location
+  </Step>
+  
+  <Step title="Close boofstream">
+    Close the terminal window running boofstream
+  </Step>
+  
+  <Step title="Download the new version">
+    Download the latest release from GitHub
+  </Step>
+  
+  <Step title="Replace files">
+    Extract the new version to the same directory, replacing old files
+  </Step>
+  
+  <Step title="Restore your config">
+    Copy your backed-up `config.json` and `state.json` back to the `out/` directory
+  </Step>
+  
+  <Step title="Run the new version">
+    Launch `boofstream.exe` as normal
+  </Step>
+</Steps>
+
+<Tip>
+  Check the [releases page](https://github.com/viboof/boofstream/releases) for changelogs and breaking changes.
+</Tip>
+
+## Uninstallation
+
+To remove boofstream:
+
+1. Close the boofstream terminal window
+2. Delete the entire boofstream folder
+3. (Optional) Remove any OBS sources pointing to boofstream output files
+
+No registry entries or system files are modified.
+
+## Troubleshooting installation
+
+<AccordionGroup>
+  <Accordion title="boofstream won't start" icon="circle-xmark">
+    - Verify all files from the zip are present
+    - Check that ports 1337 and 1338 aren't in use
+    - Try running as administrator (Windows) or with sudo (Linux)
+    - Check the terminal output for specific error messages
+  </Accordion>
+  
+  <Accordion title="Can't access localhost:1337" icon="browser">
+    - Confirm boofstream is running (check the terminal)
+    - Try `127.0.0.1:1337` instead of `localhost:1337`
+    - Disable VPN or proxy temporarily
+    - Check firewall isn't blocking the connection
+  </Accordion>
+  
+  <Accordion title="Missing output files" icon="folder-open">
+    - The `out/` directory is created on first run
+    - Files are generated after connecting to Slippi and starting a game
+    - Check file permissions on the boofstream directory
+  </Accordion>
+</AccordionGroup>
+
+For more help, see the [common issues](/troubleshooting/common-issues) page or [open an issue on GitHub](https://github.com/viboof/boofstream/issues).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Quickstart guide"
+    icon="rocket"
+    href="/quickstart"
+  >
+    Get boofstream configured and running your first set
+  </Card>
+  
+  <Card
+    title="Slippi connection"
+    icon="gamepad"
+    href="/guides/slippi-connection"
+  >
+    Connect to your Wii and start tracking games
+  </Card>
+</CardGroup>

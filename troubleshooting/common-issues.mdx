@@ -1,0 +1,95 @@
+---
+title: "Common Issues"
+description: "General troubleshooting tips and guidance for boofstream"
+---
+
+## Beta Software Notice
+
+<Warning>
+  boofstream is currently in beta. You may encounter bugs and unexpected behavior. We appreciate your patience and feedback as we continue to improve the software.
+</Warning>
+
+If you encounter issues not covered in this documentation, please check our [GitHub issues page](https://github.com/viboof/boofstream/issues) or report a new bug.
+
+## General Troubleshooting Steps
+
+Before diving into specific issues, try these general troubleshooting steps:
+
+<AccordionGroup>
+  <Accordion title="Restart boofstream">
+    Many issues can be resolved by completely restarting the application:
+    
+    1. Close boofstream completely
+    2. Wait a few seconds
+    3. Relaunch the application
+    4. Try reconnecting to your services (Slippi, OBS, etc.)
+  </Accordion>
+
+  <Accordion title="Check your configuration files">
+    boofstream stores configuration in `out/config.json` and state in `out/state.json`:
+    
+    - If these files become corrupted, boofstream will automatically delete and recreate them
+    - You can manually delete these files to reset to defaults
+    - Location: `out/config.json` and `out/state.json` in your boofstream directory
+  </Accordion>
+
+  <Accordion title="Verify network connectivity">
+    boofstream requires network access for:
+    
+    - Local connections to Slippi (port 53742 by default)
+    - Local connections to OBS WebSocket (port 4455 by default)
+    - Internet access for start.gg or ParryGG integration
+    
+    Make sure your firewall isn't blocking these connections.
+  </Accordion>
+
+  <Accordion title="Check the console logs">
+    boofstream outputs helpful debugging information to the console:
+    
+    - Launch boofstream from a terminal to see console output
+    - Look for error messages or connection failures
+    - These logs can help identify the source of the problem
+  </Accordion>
+</AccordionGroup>
+
+## Reporting Bugs
+
+If you've tried the troubleshooting steps and still have issues:
+
+<Steps>
+  <Step title="Search existing issues">
+    Check the [GitHub issues page](https://github.com/viboof/boofstream/issues) to see if your problem has already been reported.
+  </Step>
+  
+  <Step title="Gather information">
+    Before reporting, collect:
+    - Your operating system and version
+    - boofstream version
+    - Steps to reproduce the issue
+    - Any error messages from the console
+    - Screenshots if relevant
+  </Step>
+  
+  <Step title="Create a new issue">
+    If your issue hasn't been reported, [create a new issue](https://github.com/viboof/boofstream/issues/new) with:
+    - A clear, descriptive title
+    - Detailed description of the problem
+    - Steps to reproduce
+    - Expected vs actual behavior
+    - All information gathered in step 2
+  </Step>
+</Steps>
+
+## Known Limitations
+
+<Note>
+  Some features are still in development. Check the [GitHub issues](https://github.com/viboof/boofstream/issues) for known limitations and planned features.
+</Note>
+
+## Getting Help
+
+For additional support:
+
+- **GitHub Issues**: [Report bugs or request features](https://github.com/viboof/boofstream/issues)
+- **Documentation**: Browse the troubleshooting guides for [Slippi](/troubleshooting/slippi-connection) and [OBS](/troubleshooting/obs-connection)
+- **Community**: Check if others have experienced similar issues on the GitHub discussions

@@ -1,0 +1,307 @@
+---
+title: "Tournament Data Integration"
+description: "Import player information, sets, and seeding from Start.gg and Parry.gg"
+---
+
+Boofstream integrates with Start.gg and Parry.gg to automatically pull tournament data, player information, and bracket details. This eliminates manual data entry and ensures accurate player tags, pronouns, and seeding information.
+
+## Supported Platforms
+
+<CardGroup cols={2}>
+  <Card title="Start.gg" icon="bracket-square">
+    Full integration with Start.gg (formerly Smash.gg) tournaments
+  </Card>
+  <Card title="Parry.gg" icon="shield">
+    Native support for Parry.gg tournament platform
+  </Card>
+</CardGroup>
+
+## Start.gg Integration
+
+Boofstream uses the Start.gg GraphQL API to fetch tournament data:
+
+### Player Data Import
+
+When you load a tournament, boofstream fetches all entrant information:
+
+```typescript
+const INIT_GQL = `query($tournamentSlug: String, $eventSlug: String) {
+  tournament(slug: $tournamentSlug) {
+    admins {
+      player { gamerTag, prefix }
+      genderPronoun,
+      authorizations(types: [TWITTER]) { externalUsername }
+      location { state, country }
+    }
+  }
+  event(slug: $eventSlug) {
+    entrants(query: { perPage: 500 }) {
+      nodes {
+        id,
+        initialSeedNum,
+        participants {
+          gamerTag, prefix,
+          player {
+            user {
+              genderPronoun
+              authorizations(types: [TWITTER]) { externalUsername }
+              location { state, country }
+            }
+          }
+        }
+      }
+    }
+  }
+}`;
+```
+
+<Info>
+  Boofstream automatically includes tournament admins in the player list, making it easy to add commentators who may not be registered as entrants.
+</Info>
+
+### Retrieved Player Data
+
+For each player, boofstream imports:
+
+- **Gamertag**: Player's in-game name
+- **Sponsor/Prefix**: Team or sponsor tag
+- **Seed**: Tournament seeding number
+- **Pronouns**: Gender pronouns from Start.gg profile
+- **Twitter**: Twitter/X handle
+- **Location**: Country and state/region
+
+```typescript
+players.push({ 
+    entrantId: entrant.id, 
+    player: {
+        sponsor: participant.prefix || "",
+        name: participant.gamerTag,
+        pronouns: player.user.genderPronoun || "",
+        twitter: player.user.authorizations ? player.user.authorizations[0].externalUsername : "",
+        score: 0,
+        losers: false,
+        country: COUNTRIES_TO_CODES[player.user.location.country] || "",
+        state: player.user.location.state || "",
+        seed: entrant.initialSeedNum,
+    } 
+});
+```
+
+### Set/Match Loading
+
+Boofstream can fetch all sets from an event to help you quickly load the next match:
+
+```typescript
+const SETS_GQL = `query($eventSlug: String) {
+  event(slug: $eventSlug) {
+    sets(perPage: 500) {
+      nodes {
+        id
+        fullRoundText
+        winnerId
+        phaseGroup { phase { name } }
+        slots {
+          entrant { id }
+        }
+      }
+    }
+  }
+}`;
+```
+
+Each set includes:
+
+- **Player IDs**: Links to entrant data for both players
+- **Round**: Display text like "Winners Round 1" or "Grand Finals"
+- **Phase**: Pool name or bracket phase
+- **Completion Status**: Whether the set has been played
+
+<Note>
+  Start.gg integration supports up to 500 entrants and 500 sets per event. Larger tournaments may require multiple API calls.
+</Note>
+
+## Parry.gg Integration
+
+Boofstream uses Parry.gg's gRPC API for tournament data:
+
+### Authentication
+
+```typescript
+const auth = { "X-API-KEY": config.startgg.token };
+const eventClient = new EventServiceClient("https://grpcweb.parry.gg");
+```
+
+<Info>
+  Despite the config field being named `startgg.token`, you should use your Parry.gg API key when connecting to Parry.gg tournaments.
+</Info>
+
+### Player Information
+
+Parry.gg provides similar player data:
+
+```typescript
+for (const entrant of entrants) {
+    const user = entrant.getEntrant()?.getUsersList()[0];
+    players.push({
+        entrantId: entrant.getEntrant().getId(),
+        player: {
+            name: user?.getGamerTag() || "",
+            seed: entrant.getSeed(),
+            pronouns: user?.getPronouns() || "",
+            country: user?.getLocationCountry().toLowerCase(),
+            state: user?.getLocationState(),
+            sponsor: "",  // Not available on Parry.gg
+            twitter: "",  // Not available on Parry.gg
+            score: 0,
+            losers: false,
+        }
+    });
+}
+```
+
+<Warning>
+  Parry.gg does not provide sponsor/prefix or Twitter data. You'll need to enter these manually if needed for your stream.
+</Warning>
+
+### Bracket Loading
+
+Parry.gg requires you to specify the exact bracket path:
+
+```typescript
+// URL format: https://parry.gg/tournament-slug/event-slug/phase-slug/bracket-slug
+const slugs = {
+    tournamentSlug: "test-tournament-019c9d96",
+    eventSlug: "melee-singles",
+    phaseSlug: "main",
+    bracketSlug: "bracket"
+};
+```
+
+Boofstream loads:
+
+- All matches in the bracket
+- Round labels (Winners R1, Losers R2, etc.)
+- Seed assignments to match slots
+- Match completion status
+
+## User Workflow
+
+### Setting Up Tournament Integration
+
+1. **Get API Token**:
+   - Start.gg: Generate a token at https://start.gg/admin/profile/developer
+   - Parry.gg: Get your API key from Parry.gg settings
+
+2. **Configure boofstream**: Enter your token and tournament URL
+
+3. **Initialize Tournament**: Click "Load Tournament" in the UI
+
+4. **View Players**: Browse the imported player list
+
+### Loading a Set
+
+1. **Fetch Sets**: Click "Load Sets" to get all matches
+2. **Select Match**: Choose the set you want to stream
+3. **Auto-Populate**: Player data fills in automatically
+4. **Verify**: Check that the correct players are loaded
+5. **Start Set**: Begin tracking scores and games
+
+<CardGroup cols={2}>
+  <Card title="Time Saved" icon="clock">
+    No manual typing of player names, tags, or seeds
+  </Card>
+  <Card title="Accuracy" icon="check">
+    Data comes directly from tournament registration
+  </Card>
+  <Card title="Pronouns" icon="user">
+    Automatically includes player pronouns from profiles
+  </Card>
+  <Card title="Seeding" icon="ranking-star">
+    Shows tournament seeds for context
+  </Card>
+</CardGroup>
+
+## Country and State Flags
+
+Boofstream converts location data into flag assets:
+
+```typescript
+function convertCountry(country: string) {
+    return {
+        "asset": `./assets/country_flag/${country}.png`,
+        "code": country.toUpperCase(),
+    };
+}
+
+function convertState(country: string, state: string) {
+    return {
+        "asset": `./assets/state_flag/${country.toUpperCase()}/${state}.png`,
+        "code": state,
+    };
+}
+```
+
+Flag images are automatically included in the exported state for use in stream overlays.
+
+## Output Format
+
+Tournament data is exported to `out/program_state.json`:
+
+```json
+{
+    "tournamentInfo": {
+        "tournamentName": "Genesis X"
+    },
+    "score": {
+        "1": {
+            "team": {
+                "1": {
+                    "player": {
+                        "1": {
+                            "name": "Mango",
+                            "team": "C9",
+                            "seed": 1,
+                            "pronoun": "he/him",
+                            "twitter": "C9Mango",
+                            "country": { "code": "US", "asset": "..." },
+                            "state": { "code": "CA", "asset": "..." }
+                        }
+                    }
+                }
+            },
+            "phase": "Pools",
+            "match": "Winners Round 1"
+        }
+    }
+}
+```
+
+<Info>
+  This structured format makes it easy to integrate with custom overlays and graphics packages.
+</Info>
+
+## Reporting Results Back
+
+After a set completes, you can report results back to Start.gg:
+
+```typescript
+const REPORT_GQL = (gameData: string) => `
+    mutation($setId: ID!, $winnerId: ID!) {
+        reportBracketSet(
+            setId: $setId, 
+            winnerId: $winnerId,
+            gameData: [${gameData}]
+        ) { id }
+    }
+`;
+```
+
+Boofstream sends:
+
+- Set ID from the loaded match
+- Winner's entrant ID
+- Game-by-game results with winner of each individual game
+
+<Note>
+  Parry.gg result reporting is not yet implemented in the current version.
+</Note>

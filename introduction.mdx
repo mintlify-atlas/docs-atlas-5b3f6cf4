@@ -1,0 +1,154 @@
+---
+title: Introduction
+description: Real-time stream overlay for Super Smash Bros. Melee tournaments with automatic scene switching and bracket integration
+---
+
+## What is boofstream?
+
+boofstream is an overlay tool for Super Smash Bros. Melee tournament streams that connects to a Wii running Melee through a Slippi console relay. Built by viboof, it automates tedious streaming tasks so you can focus on producing engaging tournament content.
+
+<Warning>
+  boofstream is beta software. Use at your own risk. Check the [known issues](https://github.com/viboof/boofstream/issues?q=is%3Aissue+state%3Aopen+label%3Abug) before getting started.
+</Warning>
+
+<Card
+  title="Watch: boofstream in 4m20s"
+  icon="youtube"
+  href="https://www.youtube.com/watch?v=CEvCFOHxqaw"
+  horizontal
+>
+  See boofstream in action with this quick video tutorial
+</Card>
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Automatic scene switching" icon="video">
+    Seamlessly switch between your game and crowd cam scenes in OBS when matches start and end
+  </Card>
+  
+  <Card title="Live score tracking" icon="trophy">
+    Scores update automatically as games end, detecting LRAS and Sheik/Zelda transforms
+  </Card>
+  
+  <Card title="Character detection" icon="user">
+    Real-time character tracking with support for all 26 Melee characters and costume colors
+  </Card>
+  
+  <Card title="Bracket integration" icon="brackets-curly">
+    Pull player info, match details, and set data directly from Start.gg and Parry.gg
+  </Card>
+  
+  <Card title="Customizable overlays" icon="palette">
+    Outputs text files and images for easy integration with your existing OBS layouts
+  </Card>
+  
+  <Card title="Browser-based UI" icon="window">
+    Manage everything through an intuitive web interface at localhost:1337
+  </Card>
+</CardGroup>
+
+## Who is boofstream for?
+
+boofstream is designed for:
+
+- **Tournament organizers** running local or regional Melee events
+- **Stream producers** who want to automate score tracking and scene management
+- **Content creators** looking for professional tournament overlays
+- **TO's upgrading from manual score updates** or other overlay solutions like TournamentStreamHelper
+
+## How it works
+
+<Steps>
+  <Step title="Connect to Slippi">
+    boofstream connects to your Wii through Slippi's console relay on port 53742 (configurable)
+  </Step>
+  
+  <Step title="Detect game events">
+    As games start and end, boofstream tracks characters, stocks, stage selection, and match outcomes
+  </Step>
+  
+  <Step title="Update overlays and scenes">
+    Text files and images are written to the `out/` directory, and OBS scenes switch automatically
+  </Step>
+  
+  <Step title="Sync with brackets">
+    Optionally pull tournament data from Start.gg or Parry.gg to pre-fill player information
+  </Step>
+</Steps>
+
+## What gets generated?
+
+boofstream creates output files in the `out/` directory that you can add as sources in OBS:
+
+- `program_state.json` - Full state in TournamentStreamHelper-compatible format
+- `p1/` and `p2/` directories with individual text files (name, sponsor, score, etc.)
+- Character images with costume colors
+- Round, phase, and tournament information
+
+<Note>
+  boofstream is compatible with existing TournamentStreamHelper layouts, making migration seamless.
+</Note>
+
+## Real-world usage
+
+boofstream has been used in production at:
+
+- [Monkeyseed](https://youtube.com/playlist?list=PLOd3GI-BBpHwbHcJER1LwlTDqGmRPtAvc)
+- [Munchie Bar Melee Extravaganza](https://youtube.com/playlist?list=PLOd3GI-BBpHxi5q8wKdFvsM2MeeCjeyY-)
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Quickstart"
+    icon="rocket"
+    href="/quickstart"
+  >
+    Get boofstream running in minutes
+  </Card>
+  
+  <Card
+    title="Installation"
+    icon="download"
+    href="/installation"
+  >
+    Detailed installation instructions for all platforms
+  </Card>
+  
+  <Card
+    title="Slippi connection"
+    icon="gamepad"
+    href="/guides/slippi-connection"
+  >
+    Set up the connection to your Wii
+  </Card>
+  
+  <Card
+    title="OBS integration"
+    icon="video"
+    href="/guides/obs-integration"
+  >
+    Configure automatic scene switching
+  </Card>
+</CardGroup>
+
+## Technology
+
+boofstream is built with:
+
+- **[@slippi/slippi-js](https://github.com/project-slippi/slippi-js)** - Slippi replay file parsing and real-time data
+- **[@vinceau/slp-realtime](https://github.com/vinceau/slp-realtime)** - Real-time Slippi game state events
+- **[obs-websocket-js](https://github.com/obs-websocket-community/obs-websocket-js)** - OBS scene control
+- **Start.gg and Parry.gg APIs** - Tournament bracket integration
+- **Express + Socket.io** - Web server and real-time updates
+- **Next.js** - Browser-based management UI
+
+<Card
+  title="View on GitHub"
+  icon="github"
+  href="https://github.com/viboof/boofstream"
+  horizontal
+>
+  Check out the source code, report issues, or contribute
+</Card>
