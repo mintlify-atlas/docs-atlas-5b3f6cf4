@@ -1,0 +1,100 @@
+{
+  "projectType": "saas",
+  "projectName": "boofstream",
+  "projectDescription": "Real-time stream overlay for Super Smash Bros. Melee tournaments with Slippi integration",
+  "theme": "almond",
+  "primaryColor": "#9b59b6",
+  "lightColor": "#e8daef",
+  "darkColor": "#6c3483",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Setup Guides",
+            "pages": [
+              "guides/slippi-connection",
+              "guides/obs-integration",
+              "guides/tournament-integration",
+              "guides/customization"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/automatic-score-tracking",
+              "features/character-detection",
+              "features/scene-switching",
+              "features/tournament-data"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/common-issues",
+              "troubleshooting/slippi-connection",
+              "troubleshooting/obs-connection"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Core Types",
+            "pages": [
+              "api/state",
+              "api/config",
+              "api/player",
+              "api/tournament"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "api/startgg",
+              "api/parrygg",
+              "api/slippi",
+              "api/obs"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Slippi console relay integration for real-time game state",
+    "Automatic score tracking and character detection",
+    "OBS scene switching on game start/end",
+    "Start.gg and Parry.gg tournament data integration",
+    "Customizable player colors and overlay styling",
+    "Country and state flag support",
+    "Game results tracking with detailed statistics"
+  ],
+  "publicApiSurface": [
+    "GET /state - Get current overlay state",
+    "POST /state - Update overlay state",
+    "GET /config - Get configuration",
+    "POST /config - Update configuration",
+    "GET /startgg/init - Initialize Start.gg tournament",
+    "GET /startgg/sets - Get tournament sets from Start.gg",
+    "GET /parrygg/init - Initialize Parry.gg tournament",
+    "GET /parrygg/sets - Get tournament sets from Parry.gg",
+    "POST /slippi/livestream - Connect to Slippi console",
+    "POST /slippi/disconnect - Disconnect from Slippi",
+    "POST /obs/connect - Connect to OBS WebSocket",
+    "POST /obs/disconnect - Disconnect from OBS",
+    "GET /countries - Get available country flags",
+    "GET /countries/:country/states - Get available state flags"
+  ]
+}
