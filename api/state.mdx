@@ -40,7 +40,12 @@ type BoofState = {
 </ResponseField>
 
 <ResponseField name="commentators" type="Commentator[]" required>
-  Array of commentators for the current match
+  Array of commentators for the current match. Each commentator has:
+  - `id` (number) - Unique identifier
+  - `name` (string) - Display name
+  - `sponsor` (string) - Team/sponsor tag
+  - `pronouns` (string) - Preferred pronouns
+  - `twitter` (string) - Twitter handle
 </ResponseField>
 
 <ResponseField name="activeSet" type="BoofSet">
@@ -60,7 +65,7 @@ type BoofState = {
 </ResponseField>
 
 <ResponseField name="slippi" type="Slippi">
-  Real-time Slippi game data including characters, stocks, stage, and game results
+  Real-time Slippi game data including port assignments, characters, stocks, stage, and game results history. See the Slippi type fields below for full details.
 </ResponseField>
 
 <ResponseField name="slippiConnected" type="boolean" required>
@@ -69,6 +74,75 @@ type BoofState = {
 
 <ResponseField name="obsConnected" type="boolean" required>
   Whether the OBS WebSocket connection is currently active
+</ResponseField>
+
+## Slippi Type
+
+The `Slippi` type contains real-time game data from the Slippi connection:
+
+```typescript
+type Slippi = {
+    port1: number,
+    port2: number,
+    character1: Character,
+    character2: Character,
+    characterColor1: CharacterColor,
+    characterColor2: CharacterColor,
+    stocksRemaining1: number,
+    stocksRemaining2: number,
+    player1IsPort1?: boolean,
+    gameResults: GameResult[],
+    gameStartTimeUnix?: number,
+    stage?: MeleeStage,
+}
+```
+
+<ResponseField name="port1" type="number">
+  Controller port for the first detected player (1-4)
+</ResponseField>
+
+<ResponseField name="port2" type="number">
+  Controller port for the second detected player (1-4)
+</ResponseField>
+
+<ResponseField name="character1" type="Character">
+  Character ID for port 1 player
+</ResponseField>
+
+<ResponseField name="character2" type="Character">
+  Character ID for port 2 player
+</ResponseField>
+
+<ResponseField name="characterColor1" type="CharacterColor">
+  Costume color for port 1 player
+</ResponseField>
+
+<ResponseField name="characterColor2" type="CharacterColor">
+  Costume color for port 2 player
+</ResponseField>
+
+<ResponseField name="stocksRemaining1" type="number">
+  Remaining stocks for port 1 player in current game
+</ResponseField>
+
+<ResponseField name="stocksRemaining2" type="number">
+  Remaining stocks for port 2 player in current game
+</ResponseField>
+
+<ResponseField name="player1IsPort1" type="boolean">
+  Whether player 1 is on port 1 (undefined until port matching is done)
+</ResponseField>
+
+<ResponseField name="gameResults" type="GameResult[]">
+  Array of completed games in the set, each containing stage, winner, characters, stocks remaining, and duration
+</ResponseField>
+
+<ResponseField name="gameStartTimeUnix" type="number">
+  Unix timestamp when the current game started
+</ResponseField>
+
+<ResponseField name="stage" type="MeleeStage">
+  Current stage ID (see Character enum for all stage IDs)
 </ResponseField>
 
 ## Related Types

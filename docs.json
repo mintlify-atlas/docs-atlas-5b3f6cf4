@@ -63,6 +63,12 @@
         "tab": "API Reference",
         "groups": [
           {
+            "group": "REST API",
+            "pages": [
+              "api/rest-api"
+            ]
+          },
+          {
             "group": "Core Types",
             "pages": [
               "api/state",

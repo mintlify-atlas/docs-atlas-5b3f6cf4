@@ -280,28 +280,6 @@ Tournament data is exported to `out/program_state.json`:
   This structured format makes it easy to integrate with custom overlays and graphics packages.
 </Info>
 
-## Reporting Results Back
-
-After a set completes, you can report results back to Start.gg:
-
-```typescript
-const REPORT_GQL = (gameData: string) => `
-    mutation($setId: ID!, $winnerId: ID!) {
-        reportBracketSet(
-            setId: $setId, 
-            winnerId: $winnerId,
-            gameData: [${gameData}]
-        ) { id }
-    }
-`;
-```
-
-Boofstream sends:
-
-- Set ID from the loaded match
-- Winner's entrant ID
-- Game-by-game results with winner of each individual game
-
-<Note>
-  Parry.gg result reporting is not yet implemented in the current version.
-</Note>
+<Info>
+  **Result Reporting**: While boofstream tracks detailed game-by-game results, automatic result reporting to Start.gg or Parry.gg is not currently exposed in the API. You'll need to manually report results through the tournament platform.
+</Info>
